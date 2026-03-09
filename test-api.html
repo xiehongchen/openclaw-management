@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test OpenClaw API</title>
+</head>
+<body>
+  <h1>Test OpenClaw API</h1>
+  <button onclick="testApi()">Test /api/status</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function testApi() {
+      const resultElement = document.getElementById('result');
+      resultElement.textContent = 'Loading...';
+      
+      try {
+        const response = await fetch('/api/status');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        resultElement.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultElement.textContent = `Error: ${error.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
